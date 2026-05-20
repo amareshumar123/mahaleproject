@@ -1,0 +1,912 @@
+<!-- save as index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MAHLE Dashboard</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+.back-btn{
+  width:120px;
+  padding:8px;
+  font-size:14px;
+  background:#0d3b66;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  margin-top:10px;
+}
+.back-btn-top{
+  background:#0d3b66;
+  color:white;
+  border:none;
+  padding:8px 15px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:14px;
+  margin-right:10px;
+}
+.logout-btn{
+  background:red;
+  color:white;
+  border:none;
+  padding:8px 18px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:14px;
+}
+    body{
+      background:#f2f2f2;
+    }
+
+    /* LOGIN + REGISTER */
+
+    .main-box{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background-image:url('https://www.mahle.com/global/media/cal_images/bild1_36bdbbdb233ac5c0c1257871005ae85e.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+    
+
+    .form-box{
+      width:350px;
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+    }
+
+    .form-box h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#0d3b66;
+    }
+
+    .form-box input{
+      width:100%;
+      padding:12px;
+      margin-top:15px;
+      border:1px solid #ccc;
+      border-radius:5px;
+      font-size:16px;
+    }
+
+    .form-box button{
+      width:100%;
+      padding:12px;
+      margin-top:20px;
+      background:#0d3b66;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .form-box p{
+      margin-top:15px;
+      text-align:center;
+    }
+
+    .form-box a{
+      color:blue;
+      cursor:pointer;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard{
+      display:none;
+    }
+
+    .topbar{
+      width:100%;
+      background:#14324a;
+      color:white;
+      padding:18px;
+      font-size:24px;
+      font-weight:bold;
+    }
+
+    .navbar{
+      width:100%;
+      background:#1f4f75;
+      padding:15px;
+    }
+
+    .navbar button{
+      background:none;
+      border:none;
+      color:white;
+      margin-right:20px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .content{
+      padding:30px;
+    }
+
+    .box{
+      background:white;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    .section-btn{
+      width:250px;
+      padding:15px;
+      margin-top:20px;
+      border:none;
+      background:#0d3b66;
+      color:white;
+      font-size:18px;
+      border-radius:8px;
+      cursor:pointer;
+      display:block;
+    }
+
+    /* CORE BUILDER */
+
+    .core-builder{
+      display:none;
+    }
+
+    .table-box{
+      margin-top:30px;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:20px;
+    }
+
+    table th{
+      background:#1a1f2b;
+      color:white;
+      padding:12px;
+      text-align:left;
+    }
+
+    table td{
+      padding:12px;
+      border:1px solid #ccc;
+    }
+
+    .add-btn{
+      background:#007bff;
+      color:white;
+      border:none;
+      padding:10px 20px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div class="main-box" id="loginPage">
+
+  <div class="form-box">
+
+    <h2>Login</h2>
+
+    <input type="text" id="loginUser" placeholder="Username">
+
+    <input type="password" id="loginPass" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>
+      Don't have account?
+      <a onclick="showRegister()">Register</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div class="main-box" id="registerPage" style="display:none;">
+
+  <div class="form-box">
+
+    <h2>Register</h2>
+
+    <input type="text" id="regUser" placeholder="Username">
+
+    <input type="password" id="regPass" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+
+    <p>
+      Already have account?
+      <a onclick="showLogin()">Login</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard" id="dashboardPage">
+
+  <div class="topbar">
+    MAHLE - Digital Check Sheet
+  </div>
+<div style="display:flex; justify-content:space-between; align-items:center; padding:15px;">
+
+  <button onclick="backToHitter()" class="back-btn-top">
+    ← Back
+  </button>
+
+  
+  </button>
+
+</div>
+  <div class="navbar">
+
+  <button class="back-btn-top" onclick="goBackDashboard()">
+  
+  </button>
+
+
+  <button onclick="openHitter()">
+    Hitter Line
+  </button>
+
+</div>
+    
+
+  <div class="content">
+
+    <div class="box">
+
+      <h2>Welcome to MAHLE Dashboard</h2>
+
+      <p style="margin-top:15px;">
+        Click Hitter Line Section
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- HITTER LINE -->
+
+<div class="dashboard" id="hitterPage">
+
+  <div class="topbar">
+    MAHLE - Digital Check Sheet
+  </div>
+
+  <div class="content">
+<button onclick="backToDashboard()" class="back-btn-top">
+  ← Back
+</button>
+    <div class="box">
+
+      <h2>Hitter Line</h2>
+      
+
+      <button class="back-btn" onclick="openCoreBuilder()">
+        Core Builder Startup
+      </button>
+
+      <button class="back-btn">
+        Fin Machine Startup
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- CORE BUILDER PAGE -->
+
+<div class="core-builder" id="coreBuilderPage">
+
+  <div class="topbar">
+    MAHLE - Digital Cheaksheet
+  </div>
+  <button onclick="backToHitter()" class="back-btn" style="margin:20px;">
+  Back To Hitter Line
+</button>
+<button onclick="logout()" class="logout-btn">
+    Logout
+  </button>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Check Sheet – Core Builder & Tank Assembly</title>
+  <style>
+    :root{
+      --ink:#111827;           /* gray-900 */
+      --muted:#6b7280;         /* gray-500 */
+      --line:#e5e7eb;          /* gray-200 */
+      --brand:#2563eb;         /* blue-600 */
+      --ok:#059669;            /* green-600 */
+      --notok:#dc2626;         /* red-600 */
+      --bg:#ffffff;
+    }
+    *{ box-sizing:border-box }
+    html,body{ height:100%; }
+    body{
+      margin:0; font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,Apple Color Emoji,Segoe UI Emoji;
+      color:var(--ink); background:var(--bg);
+    }
+    .page{ max-width:1100px; margin:18px auto 96px; padding:16px; }
+    header{
+      display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; margin-bottom:10px;
+      border-bottom:2px solid var(--line); padding-bottom:10px;
+    }
+    header .title{
+      font-size:20px; font-weight:800; letter-spacing:0.2px;
+    }
+    .brand{ font-weight:700; color:var(--brand); }
+    .meta{ display:grid; grid-template-columns:repeat(6,minmax(130px,1fr)); gap:6px; margin-top:8px; }
+    .field{ display:grid; grid-template-rows:auto auto; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    .field label{ background:#f3f4f6; padding:6px 8px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); }
+    .field input,.field select{ border:0; padding:8px; font-size:14px; outline:none; }
+    .toolbar{ position:sticky; top:0; background:rgba(255,255,255,0.9); backdrop-filter:saturate(180%) blur(8px);
+      z-index:5; padding:10px 0; border-bottom:1px solid var(--line); margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; }
+    button{ appearance:none; border:1px solid var(--line); background:white; padding:8px 12px; border-radius:999px; font-weight:600; cursor:pointer; }
+    button.primary{ background:var(--brand); color:white; border-color:var(--brand); }
+    button.ghost{ background:#f9fafb; }
+
+    h2{ margin:22px 0 8px; font-size:16px; text-transform:uppercase; letter-spacing:.08em; color:#374151; }
+    .note{ font-size:12px; color:var(--muted); }
+
+    table{ width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+    th,td{ border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:8px; text-align:left; vertical-align:middle; }
+    th:last-child, td:last-child{ border-right:0; }
+    tr:last-child > td{ border-bottom:0; }
+    thead th{ background:#f3f4f6; font-size:12px; color:#374151; }
+    tbody td select, tbody td input[type="text"], tbody td input[type="number"]{ width:100%; }
+    .center{ text-align:center; }
+    .shaded{ background:#f9fafb; }
+
+    .signs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .signbox{ border:1px dashed var(--line); border-radius:10px; padding:10px; }
+    .signbox label{ display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+    .signrow{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+
+    textarea{ width:100%; min-height:80px; padding:10px; border:1px solid var(--line); border-radius:10px; }
+
+    .footer{ margin-top:18px; font-size:12px; color:var(--muted); text-align:right; }
+
+    /* Print styles */
+    @media print{
+      .toolbar{ display:none; }
+      .page{ margin:0; padding:0; }
+      header{ border:0; }
+      body{ background:white; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="title">NAME OF M/C: <span class="brand">CORE BUILDER &amp; TANK ASSEMBLY</span></div>
+        <div class="meta">
+          <div class="field"><label>Model</label><input name="model" placeholder="Model" /></div>
+          <div class="field"><label>Date</label><input name="date" type="date" /></div>
+          <div class="field"><label>Shift</label>
+            <select name="shift">
+              <option value="">Select</option>
+              <option>General</option>
+              <option>A</option>
+              <option>B</option>
+              <option>C</option>
+            </select>
+          </div>
+          <div class="field"><label>Supervisor</label><input name="supervisor" placeholder="Name" /></div>
+          <div class="field"><label>Machine ID</label><input name="machineId" placeholder="ID" /></div>
+          <div class="field"><label>Location</label><input name="location" placeholder="Line / Bay" /></div>
+        </div>
+      </div>
+      <div style="text-align:right; font-weight:700; color:#9ca3af;">DAILY MACHINE STARTUP CHECK LIST</div>
+    </header>
+
+    <div class="toolbar">
+      <button class="primary" onclick="saveToLocal()">Save</button>
+      <button class="ghost" onclick="loadFromLocal()">Load</button>
+      <button onclick="exportJSON()">Export JSON</button>
+      <button onclick="clearForm()">Clear</button>
+      <button onclick="window.print()">Print</button>
+    </div>
+
+    <section>
+      <h2>Startup Checks</h2>
+      <div class="note">Select the current condition for each activity.</div>
+      <table aria-label="Daily Startup Checklist">
+        <thead>
+          <tr>
+            <th style="width:38%">Activity</th>
+            <th class="center" style="width:15%">Condition</th>
+            <th class="center" style="width:15%">Reading / Value</th>
+            <th class="center" style="width:17%">Initial</th>
+            <th class="center" style="width:15%">Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Air Pressure at FRL</td>
+            <td class="center">
+              <select name="airCondition">
+                <option>DONE</option>
+                <option>NOT DONE</option>
+              </select>
+            </td>
+            <td class="center">
+              <input type="number" name="airReading" step="0.1" placeholder="5 to 7 bar" />
+            </td>
+            <td class="center"><input name="airInitial" placeholder="Sign" /></td>
+            <td><input name="airRemark" placeholder="Remark" /></td>
+          </tr>
+          <tr class="shaded">
+            <td>Coolant / Paste Grease Availability</td>
+            <td class="center">
+              <select name="coolantOK">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input name="coolantReading" placeholder="NA" /></td>
+            <td class="center"><input name="coolantInitial" placeholder="Sign" /></td>
+            <td><input name="coolantRemark" placeholder="Remark" /></td>
+          </tr>
+          <tr>
+            <td>Emergency Stop & Interlocks</td>
+            <td class="center">
+              <select name="estop">
+                <option>ON/OFF</option>
+                <option>OFF/ON</option>
+              </select>
+            </td>
+            <td class="center"><input name="estopReading" placeholder="NA" /></td>
+            <td class="center"><input name="estopInitial" placeholder="Sign" /></td>
+            <td><input name="estopRemark" placeholder="Remark" /></td>
+          </tr>
+          <tr class="shaded">
+            <td>Tools & Gauges Availability</td>
+            <td class="center">
+              <select name="tools">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input name="toolsReading" placeholder="NA" /></td>
+            <td class="center"><input name="toolsInitial" placeholder="Sign" /></td>
+            <td><input name="toolsRemark" placeholder="Remark" /></td>
+          </tr>
+          <tr>
+            <td>Monthly PM Board Status</td>
+            <td class="center">
+              <select name="pmBoard">
+                <option>DONE</option>
+                <option>NOT DONE</option>
+              </select>
+            </td>
+            <td class="center"><input name="pmReading" placeholder="NA" /></td>
+            <td class="center"><input name="pmInitial" placeholder="Sign" /></td>
+            <td><input name="pmRemark" placeholder="Remark" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Poka‑Yoke Verification (Start of Shift)</h2>
+      <table aria-label="Poka Yoke Verification">
+        <thead>
+          <tr>
+            <th style="width:55%">Check Point</th>
+            <th class="center" style="width:15%">Result</th>
+            <th class="center" style="width:15%">NA</th>
+            <th class="center" style="width:15%">Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>When the machine is running, cut the light curtain using a safety rod/hand. Machine must stop instantly.</td>
+            <td class="center">
+              <select name="py_lightCurtain">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="py_lightCurtain_na" /></td>
+            <td><input name="py_lightCurtain_rem" placeholder="Remark" /></td>
+          </tr>
+          <tr class="shaded">
+            <td>Next operation will not start until tank fitted in tank holder.</td>
+            <td class="center">
+              <select name="py_tankHolder">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="py_tankHolder_na" /></td>
+            <td><input name="py_tankHolder_rem" placeholder="Remark" /></td>
+          </tr>
+          <tr>
+            <td>Next operation will not start until core fitted to its final position.</td>
+            <td class="center">
+              <select name="py_coreFinal">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="py_coreFinal_na" /></td>
+            <td><input name="py_coreFinal_rem" placeholder="Remark" /></td>
+          </tr>
+          <tr class="shaded">
+            <td>Lock nut must be tight (Absorber locking nut condition)</td>
+            <td class="center">
+              <select name="py_lockNut">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="py_lockNut_na" /></td>
+            <td><input name="py_lockNut_rem" placeholder="Remark" /></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="signs" style="margin-top:10px;">
+        <div class="signbox">
+          <label>NAME &amp; SIGN OF PERSON ATTENDING</label>
+          <div class="signrow">
+            <input name="attendName" placeholder="Name" />
+            <input name="attendSign" placeholder="Signature" />
+          </div>
+        </div>
+        <div class="signbox">
+          <label>NAME &amp; SIGN OF APPROVING CC/SI</label>
+          <div class="signrow">
+            <input name="approveName" placeholder="Name" />
+            <input name="approveSign" placeholder="Signature" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>End of Shift Check Points</h2>
+      <table aria-label="End of Shift Poka Yoke">
+        <thead>
+          <tr>
+            <th style="width:55%">Check Point</th>
+            <th class="center" style="width:15%">Result</th>
+            <th class="center" style="width:15%">NA</th>
+            <th class="center" style="width:15%">Remarks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Light curtain interlock – machine stops instantly when interrupted.</td>
+            <td class="center">
+              <select name="eos_lightCurtain">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="eos_lightCurtain_na" /></td>
+            <td><input name="eos_lightCurtain_rem" placeholder="Remark" /></td>
+          </tr>
+          <tr class="shaded">
+            <td>Core fitted to final position – next operation interlock working.</td>
+            <td class="center">
+              <select name="eos_coreFinal">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="eos_coreFinal_na" /></td>
+            <td><input name="eos_coreFinal_rem" placeholder="Remark" /></td>
+          </tr>
+          <tr>
+            <td>Tank fitted in holder – next operation prevented until OK.</td>
+            <td class="center">
+              <select name="eos_tankHolder">
+                <option>OK</option>
+                <option>NOT OK</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="eos_tankHolder_na" /></td>
+            <td><input name="eos_tankHolder_rem" placeholder="Remark" /></td>
+          </tr>
+          <tr class="shaded">
+            <td>Line cleanup & scrap report updated</td>
+            <td class="center">
+              <select name="eos_scrap">
+                <option>DONE</option>
+                <option>NOT DONE</option>
+              </select>
+            </td>
+            <td class="center"><input type="checkbox" name="eos_scrap_na" /></td>
+            <td><input name="eos_scrap_rem" placeholder="Remark" /></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="signs" style="margin-top:10px;">
+        <div class="signbox">
+          <label>NAME &amp; SIGN OF PERSON ATTENDING</label>
+          <div class="signrow">
+            <input name="eos_attendName" placeholder="Name" />
+            <input name="eos_attendSign" placeholder="Signature" />
+          </div>
+        </div>
+        <div class="signbox">
+          <label>NAME &amp; SIGN OF APPROVING CC/SI</label>
+          <div class="signrow">
+            <input name="eos_approveName" placeholder="Name" />
+            <input name="eos_approveSign" placeholder="Signature" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Remarks</h2>
+      <textarea name="remarks" placeholder="Notes, abnormalities, breakdowns, shift change information, etc."></textarea>
+      <div class="footer">Format: AH-H/SC/TA &amp; CB | Rev No. 39 | Rev Date: 02‑10‑2023</div>
+    </section>
+  </div>
+
+  <script>
+    // Autofill today's date on first load
+    (function init(){
+      const date = document.querySelector('input[name="date"]');
+      if(date && !date.value){
+        const today = new Date();
+        date.value = new Date(today.getTime() - (today.getTimezoneOffset()*60000)).toISOString().split('T')[0];
+      }
+    })();
+
+    function collectForm(){
+      const data = {};
+      document.querySelectorAll('input, select, textarea').forEach(el=>{
+        if(el.type === 'checkbox'){ data[el.name] = el.checked; }
+        else{ data[el.name] = el.value; }
+      });
+      return data;
+    }
+
+    function fillForm(data){
+      if(!data) return;
+      document.querySelectorAll('input, select, textarea').forEach(el=>{
+        if(!(el.name in data)) return;
+        if(el.type === 'checkbox'){ el.checked = !!data[el.name]; }
+        else{ el.value = data[el.name]; }
+      });
+    }
+
+    function keyFromMeta(){
+      const date = document.querySelector('input[name="date"]').value || 'nodate';
+      const shift = document.querySelector('select[name="shift"]').value || 'noshift';
+      const machine = (document.querySelector('input[name="machineId"]').value || 'machine').replace(/\s+/g,'_');
+      return `checksheet_${machine}_${date}_${shift}`;
+    }
+
+    function saveToLocal(){
+      const k = keyFromMeta();
+      const data = collectForm();
+      localStorage.setItem(k, JSON.stringify(data));
+      alert(`Saved locally as\n${k}`);
+    }
+
+    function loadFromLocal(){
+      const k = keyFromMeta();
+      const raw = localStorage.getItem(k);
+      if(!raw){ alert('No saved data for current Machine/Date/Shift key.'); return; }
+      fillForm(JSON.parse(raw));
+      alert('Loaded saved data.');
+    }
+
+    function exportJSON(){
+      const data = collectForm();
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const date = data.date || 'nodate';
+      const shift = data.shift || 'shift';
+      a.href = url;
+      a.download = `CoreBuilder_TankAssembly_CheckSheet_${date}_${shift}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearForm(){
+      if(!confirm('Clear all fields?')) return;
+      document.querySelectorAll('input, select, textarea').forEach(el=>{
+        if(el.type === 'checkbox') el.checked = false;
+        else if(el.tagName === 'SELECT') el.selectedIndex = 0;
+        else el.value = '';
+      });
+      // keep date initialized
+      init && init();
+    }
+  </script>
+</body>
+</html>\
+
+
+        <tr>
+          <td>2</td>
+          <td>Pawan</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function backToDashboard(){
+
+  document.getElementById("hitterPage").style.display = "none";
+
+  document.getElementById("dashboardPage").style.display = "block";
+}
+
+function backToHitter(){
+
+  document.getElementById("coreBuilderPage").style.display = "none";
+
+  document.getElementById("hitterPage").style.display = "block";
+}
+
+function goBackDashboard(){
+
+  document.getElementById("dashboardPage").style.display = "none";
+
+  document.getElementById("loginPage").style.display = "flex";
+}
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  function showRegister(){
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("registerPage").style.display = "flex";
+  }
+
+  function showLogin(){
+
+    document.getElementById("registerPage").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "flex";
+  }
+
+  function register(){
+
+  let username = document.getElementById("regUser").value;
+
+  let password = document.getElementById("regPass").value;
+
+  if(username == "" || password == ""){
+
+    alert("Fill all details");
+
+    return;
+  }
+
+  let alreadyUser = users.find(user => user.username === username);
+
+  if(alreadyUser){
+
+    alert("Username already exists");
+
+    return;
+  }
+
+  users.push({
+    username: username,
+    password: password
+  });
+
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Register Successful");
+
+  showLogin();
+}
+
+  function login(){
+
+    let username = document.getElementById("loginUser").value;
+
+    let password = document.getElementById("loginPass").value;
+
+    let valid = users.find(user =>
+      user.username === username &&
+      user.password === password
+    );
+
+    if(valid){
+
+      document.getElementById("loginPage").style.display = "none";
+
+      document.getElementById("dashboardPage").style.display = "block";
+
+    }else{
+
+      alert("Invalid Login");
+    }
+  }
+
+  function openHitter(){
+
+    document.getElementById("dashboardPage").style.display = "none";
+
+    document.getElementById("hitterPage").style.display = "block";
+  }
+
+  function openCoreBuilder(){
+
+    document.getElementById("hitterPage").style.display = "none";
+
+    document.getElementById("coreBuilderPage").style.display = "block";
+  }
+function logout(){
+
+  document.getElementById("dashboardPage").style.display = "none";
+
+  document.getElementById("hitterPage").style.display = "none";
+
+  document.getElementById("coreBuilderPage").style.display = "none";
+
+  document.getElementById("loginPage").style.display = "flex";
+
+  alert("Logout Successful");
+}
+</script>
+
+</body>
+</html>
